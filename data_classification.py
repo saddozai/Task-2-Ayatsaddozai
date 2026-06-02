@@ -1,7 +1,7 @@
-# =========================================
-# PROJECT 2 - DATA CLASSIFICATION USING AI
+
+# PROJECT 2 data classification using Ai
 # DecodeLabs Internship
-# =========================================
+
 
 # Importing libraries
 
@@ -12,20 +12,16 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score
 
-# Loading dataset
-
+#loadz dataset
 iris = load_iris()
 
-# Input features
-
+#input features
 X = iris.data
 
-# Output labels
-
+#output labels
 y = iris.target
 
-# Splitting dataset
-
+#splitting dataset
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -33,22 +29,15 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# Creating model
-
+#creates model
 model = DecisionTreeClassifier()
 
-# Training model
-
+#train model
 model.fit(X_train, y_train)
 
-# Making predictions
-
+#predictions
 predictions = model.predict(X_test)
 
-# Checking accuracy
-
+#check accuracy
 accuracy = accuracy_score(y_test, predictions)
-
-# Printing result
-
 print("Model Accuracy:", accuracy)
